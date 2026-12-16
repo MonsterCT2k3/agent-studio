@@ -34,11 +34,11 @@ Fixtures that cannot live in git safely or portably (symlinks, oversized files, 
 
 **Purpose**: workspace, tooling, CI (plan step 1; research R1, R6–R8, R15)
 
-- [ ] T001 Create root `pyproject.toml` as a virtual uv workspace (`members = ["packages/*"]`), a `dev` dependency group (pytest 9.2, ruff 0.17, mypy 2.5, jsonschema 4.26), and config for ruff (lint + format, target py313), mypy (strict, `plugins = ["pydantic.mypy"]`, `[tool.pydantic-mypy] init_typed = true, init_forbid_extra = true`) and pytest (`testpaths`); create `.python-version` containing `3.13`
-- [ ] T002 Create `PKG/pyproject.toml` (name `agentstudio-schema`, build backend `uv_build>=0.13,<0.14`, deps `pydantic>=2.14,<3` and `pyyaml>=6.0.5,<7`, console script `agentstudio = "agentstudio_schema.cli:main"`), `SRC/__init__.py` exposing `__version__`, and `SRC/py.typed`
-- [ ] T003 Run `uv lock` and `uv sync --locked`, and verify that `uv_build` works with local uv 0.12.3 (research R8). If it fails, switch `PKG/pyproject.toml` to hatchling and record the deviation in `research.md`. Commit `uv.lock`
-- [ ] T004 [P] Create `.github/workflows/ci.yml` (on push and pull_request to `main`; `ubuntu-latest`; `actions/checkout@v7.0.1`; `astral-sh/setup-uv@v10.4.2`; steps `uv sync --locked`, `uv run ruff check`, `uv run ruff format --check`, `uv run mypy`, `uv run pytest`)
-- [ ] T005 Run all four quality gates on the skeleton and confirm they execute (pytest may report "no tests"); fix configuration in root `pyproject.toml` until clean
+- [X] T001 Create root `pyproject.toml` as a virtual uv workspace (`members = ["packages/*"]`), a `dev` dependency group (pytest 9.2, ruff 0.17, mypy 2.5, jsonschema 4.26), and config for ruff (lint + format, target py313), mypy (strict, `plugins = ["pydantic.mypy"]`, `[tool.pydantic-mypy] init_typed = true, init_forbid_extra = true`) and pytest (`testpaths`); create `.python-version` containing `3.13`
+- [X] T002 Create `PKG/pyproject.toml` (name `agentstudio-schema`, build backend `uv_build>=0.13,<0.14`, deps `pydantic>=2.14,<3` and `pyyaml>=6.0.5,<7`, console script `agentstudio = "agentstudio_schema.cli:main"`), `SRC/__init__.py` exposing `__version__`, and `SRC/py.typed`
+- [X] T003 Run `uv lock` and `uv sync --locked`, and verify that `uv_build` works with local uv 0.12.3 (research R8). If it fails, switch `PKG/pyproject.toml` to hatchling and record the deviation in `research.md`. Commit `uv.lock`
+- [X] T004 [P] Create `.github/workflows/ci.yml` (on push and pull_request to `main`; `ubuntu-latest`; `actions/checkout@v7.0.1`; `astral-sh/setup-uv@v10.4.2`; steps `uv sync --locked`, `uv run ruff check`, `uv run ruff format --check`, `uv run mypy`, `uv run pytest`)
+- [X] T005 Run all four quality gates on the skeleton and confirm they execute (pytest may report "no tests"); fix configuration in root `pyproject.toml` until clean
 
 ---
 

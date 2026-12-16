@@ -1,0 +1,17 @@
+[project]
+name = "agentstudio-schema"
+version = "0.1.0"
+description = "Agent Studio Agent Definition schema, safe package loader, validator and CLI"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "pydantic>=2.14,<3",
+    "pyyaml>=6.0.5,<7",
+]
+
+[project.scripts]
+agentstudio = "agentstudio_schema.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
