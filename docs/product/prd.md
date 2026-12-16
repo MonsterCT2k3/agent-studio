@@ -216,4 +216,4 @@ Visual workflow editor đầy đủ, multi-agent phức tạp, realtime voice, m
 | OQ-4 | Tool là resource cấp workspace hay khai báo trong package? Snapshot pin tool version thế nào? | Trước F005 |
 | OQ-5 | Workflow engine: tự viết interpreter hay compile sang LangGraph | Trước F014 |
 | OQ-6 | Ngữ nghĩa immutability: cấu hình bất biến, dữ liệu KB/memory là live | Ghi vào ADR khi làm F008/F012 |
-| OQ-7 | License open-source (đề xuất Apache-2.0) và public repo | Trước khi publish repo |
+| ~~OQ-7~~ | **Đã chốt 2026-12-16:** Apache-2.0, repository public | — |
