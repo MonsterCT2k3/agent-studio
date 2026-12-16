@@ -155,11 +155,11 @@ Fixtures that cannot live in git safely or portably (symlinks, oversized files, 
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T032 Write `TESTS/contract/test_error_code_coverage.py`: every `ErrorCode` member appears in at least one fixture's `expected.json` or generated security case (SC-002), and the enum matches the table in `specs/001-agent-definition-schema/contracts/error-codes.md` exactly (parse the markdown table)
-- [ ] T033 [P] Write `PKG/README.md`: purpose, CLI usage, limits, link to the error-code and CLI contracts, how to regenerate schemas
-- [ ] T034 [P] Write `docs/development/getting-started.md`: prerequisites (uv), `uv sync --locked`, quality gate commands, where the specs live; link it from `AGENTS.md` ("Conventions" section)
-- [ ] T035 Run every scenario in `specs/001-agent-definition-schema/quickstart.md` manually and record the results; measure `validate` wall time on the example 5 times (SC-001: < 2 s); verify SC-006 by authoring a second, different minimal agent in a temp directory using only `PKG/README.md` and the package schema, then validating it
-- [ ] T036 Run all quality gates (`ruff check`, `ruff format --check`, `mypy`, `pytest`) and require them all green; confirm no `eval`/`exec`/`importlib`/`__import__` usage in `SRC/` (grep); add `TESTS/contract/test_dependencies.py` asserting every module in `SRC/` imports only the standard library, `pydantic`, `yaml` or `agentstudio_schema` (Constitution VIII), parsed with `ast`
+- [X] T032 Write `TESTS/contract/test_error_code_coverage.py`: every `ErrorCode` member appears in at least one fixture's `expected.json` or generated security case (SC-002), and the enum matches the table in `specs/001-agent-definition-schema/contracts/error-codes.md` exactly (parse the markdown table)
+- [X] T033 [P] Write `PKG/README.md`: purpose, CLI usage, limits, link to the error-code and CLI contracts, how to regenerate schemas
+- [X] T034 [P] Write `docs/development/getting-started.md`: prerequisites (uv), `uv sync --locked`, quality gate commands, where the specs live; link it from `AGENTS.md` ("Conventions" section)
+- [X] T035 Run every scenario in `specs/001-agent-definition-schema/quickstart.md` manually and record the results; measure `validate` wall time on the example 5 times (SC-001: < 2 s); verify SC-006 by authoring a second, different minimal agent in a temp directory using only `PKG/README.md` and the package schema, then validating it
+- [X] T036 Run all quality gates (`ruff check`, `ruff format --check`, `mypy`, `pytest`) and require them all green; confirm no `eval`/`exec`/`importlib`/`__import__` usage in `SRC/` (grep); add `TESTS/contract/test_dependencies.py` asserting every module in `SRC/` imports only the standard library, `pydantic`, `yaml` or `agentstudio_schema` (Constitution VIII), parsed with `ast`
 - [ ] T037 Run `/speckit-converge`, then write `specs/001-agent-definition-schema/verification.md` mapping every FR-001…FR-023 and SC-001…SC-007 to evidence (test names or quickstart results), plus deviations from the plan, limitations and technical debt; update F001 status in `docs/product/roadmap.md`
 
 ---

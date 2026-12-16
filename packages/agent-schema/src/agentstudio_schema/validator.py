@@ -232,7 +232,11 @@ def validate_package(path: str | Path, limits: Limits = DEFAULT_LIMITS) -> Valid
                 manifest.budget,
             )
         except LoadError as exc:
-            out.add_issue(exc.issue)
+            if exc.issue.file is None:
+                # Unsafe references are never touched on disk: point at the manifest field.
+                out.add(exc.issue.code, exc.issue.message, ("spec", "instructions", "source"))
+            else:
+                out.add_issue(exc.issue)
             if exc.issue.code in FATAL_CODES:
                 return _invalid(*out.issues)
     elif package is not None and package.spec.instructions.text is not None:
