@@ -1,0 +1,10 @@
+{
+  "issues": [
+    {
+      "code": "unsafe_path",
+      "path": "spec.instructions.source",
+      "file": "agent.yaml",
+      "line": 11
+    }
+  ]
+}

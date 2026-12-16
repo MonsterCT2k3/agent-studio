@@ -1,0 +1,10 @@
+{
+  "issues": [
+    {
+      "code": "unsupported_section",
+      "path": "spec.tools",
+      "file": "agent.yaml",
+      "line": 12
+    }
+  ]
+}

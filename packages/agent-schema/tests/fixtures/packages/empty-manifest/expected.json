@@ -1,0 +1,9 @@
+{
+  "issues": [
+    {
+      "code": "invalid_root",
+      "path": "",
+      "file": "agent.yaml"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "issues": [
+    {
+      "code": "invalid_combination",
+      "path": "spec.instructions",
+      "file": "agent.yaml"
+    }
+  ]
+}

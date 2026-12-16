@@ -1,0 +1,11 @@
+apiVersion: agentstudio/v1
+kind: Agent
+metadata:
+  slug: hostile
+  name: Hostile Agent
+spec:
+  model:
+    provider: mock
+    name: mock-model
+  instructions:
+    source: ../SENTINEL.md

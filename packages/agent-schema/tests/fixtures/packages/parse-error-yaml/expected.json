@@ -1,0 +1,9 @@
+{
+  "issues": [
+    {
+      "code": "parse_error",
+      "path": "",
+      "file": "agent.yaml"
+    }
+  ]
+}

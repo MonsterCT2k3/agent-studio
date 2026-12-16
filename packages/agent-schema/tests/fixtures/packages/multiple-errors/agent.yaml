@@ -1,0 +1,16 @@
+apiVersion: agentstudio/v1
+kind: Agent
+metadata:
+  slug: Not Valid
+  name: Minimal Agent
+spec:
+  model:
+    provider: mock
+    name: mock-model
+    temperature: 9
+  persona:
+    colour: blue
+  instructions:
+    source: prompts/missing.md
+  runtime:
+    max_iterations: many

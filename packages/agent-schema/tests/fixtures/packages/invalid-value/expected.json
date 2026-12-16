@@ -1,0 +1,10 @@
+{
+  "issues": [
+    {
+      "code": "invalid_value",
+      "path": "kind",
+      "file": "agent.yaml",
+      "line": 2
+    }
+  ]
+}

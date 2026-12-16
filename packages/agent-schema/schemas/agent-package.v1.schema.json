@@ -1,0 +1,380 @@
+{
+  "$defs": {
+    "Memory": {
+      "additionalProperties": false,
+      "description": "Memory configuration. Long-term memory is reserved for a future version.",
+      "properties": {
+        "short_term": {
+          "$ref": "#/$defs/ShortTermMemory",
+          "description": "Short-term memory settings."
+        }
+      },
+      "title": "Memory",
+      "type": "object"
+    },
+    "Metadata": {
+      "additionalProperties": false,
+      "description": "Identity and descriptive information about the agent.",
+      "properties": {
+        "description": {
+          "default": "",
+          "description": "Short description.",
+          "maxLength": 1000,
+          "title": "Description",
+          "type": "string"
+        },
+        "labels": {
+          "description": "Free-form key/value labels for organization (max 20).",
+          "maxProperties": 20,
+          "patternProperties": {
+            "^[a-z0-9](?:[a-z0-9._/-]{0,61}[a-z0-9])?$": {
+              "maxLength": 100,
+              "type": "string"
+            }
+          },
+          "title": "Labels",
+          "type": "object"
+        },
+        "name": {
+          "description": "Display name.",
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "slug": {
+          "description": "Human-readable identifier, unique per workspace: lowercase letters, digits and hyphens, 1-63 chars, no leading or trailing hyphen.",
+          "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$",
+          "title": "Slug",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Informational author version. Never controls platform versioning, which assigns version numbers on publish.",
+          "title": "Version"
+        }
+      },
+      "required": [
+        "slug",
+        "name"
+      ],
+      "title": "Metadata",
+      "type": "object"
+    },
+    "Model": {
+      "additionalProperties": false,
+      "description": "Language model configuration. Provider and model are free identifiers.",
+      "properties": {
+        "max_output_tokens": {
+          "anyOf": [
+            {
+              "maximum": 1000000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Maximum tokens in one model response; null means the provider default.",
+          "title": "Max Output Tokens"
+        },
+        "name": {
+          "description": "Provider-specific model name, without whitespace.",
+          "maxLength": 200,
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "title": "Name",
+          "type": "string"
+        },
+        "provider": {
+          "description": "Model provider identifier (e.g. a registered provider key). Not a fixed list.",
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$",
+          "title": "Provider",
+          "type": "string"
+        },
+        "temperature": {
+          "anyOf": [
+            {
+              "maximum": 2,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Sampling temperature between 0 and 2; null means the provider default.",
+          "title": "Temperature"
+        }
+      },
+      "required": [
+        "provider",
+        "name"
+      ],
+      "title": "Model",
+      "type": "object"
+    },
+    "PackageInstructions": {
+      "additionalProperties": false,
+      "description": "System instructions in authoring form: exactly one of ``source`` or ``text``.",
+      "properties": {
+        "source": {
+          "anyOf": [
+            {
+              "maxLength": 255,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Relative path to a .md or .txt file inside the package.",
+          "title": "Source"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "maxLength": 100000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Inline instructions text.",
+          "title": "Text"
+        }
+      },
+      "title": "PackageInstructions",
+      "type": "object"
+    },
+    "PackageSpec": {
+      "additionalProperties": false,
+      "description": "Agent behavior specification (authoring form).",
+      "properties": {
+        "execution_mode": {
+          "default": "autonomous",
+          "description": "How the agent runs. Only 'autonomous' is supported in this version.",
+          "enum": [
+            "autonomous",
+            "workflow",
+            "hybrid"
+          ],
+          "title": "Execution Mode",
+          "type": "string"
+        },
+        "instructions": {
+          "$ref": "#/$defs/PackageInstructions",
+          "description": "System instructions."
+        },
+        "memory": {
+          "$ref": "#/$defs/Memory",
+          "description": "Memory configuration."
+        },
+        "model": {
+          "$ref": "#/$defs/Model",
+          "description": "Language model configuration."
+        },
+        "persona": {
+          "$ref": "#/$defs/Persona",
+          "description": "Agent persona."
+        },
+        "runtime": {
+          "$ref": "#/$defs/RuntimeLimits",
+          "description": "Runtime limits."
+        }
+      },
+      "required": [
+        "model",
+        "instructions"
+      ],
+      "title": "PackageSpec",
+      "type": "object"
+    },
+    "Persona": {
+      "additionalProperties": false,
+      "description": "How the agent presents itself.",
+      "properties": {
+        "boundaries": {
+          "description": "Behavioral boundaries (max 50).",
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Boundaries",
+          "type": "array"
+        },
+        "communication_style": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Communication style.",
+          "title": "Communication Style"
+        },
+        "domain_expertise": {
+          "description": "Areas of expertise (max 20).",
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Domain Expertise",
+          "type": "array"
+        },
+        "language": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Primary language as a BCP 47-like tag, e.g. 'vi' or 'en-US'.",
+          "title": "Language"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Role the agent plays.",
+          "title": "Role"
+        },
+        "tone": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Tone of voice.",
+          "title": "Tone"
+        }
+      },
+      "title": "Persona",
+      "type": "object"
+    },
+    "RuntimeLimits": {
+      "additionalProperties": false,
+      "description": "Execution limits enforced by the runtime.",
+      "properties": {
+        "max_iterations": {
+          "default": 10,
+          "description": "Maximum reasoning/tool iterations per run (1-100).",
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Max Iterations",
+          "type": "integer"
+        },
+        "timeout_seconds": {
+          "default": 60,
+          "description": "Maximum run duration in seconds (1-3600).",
+          "maximum": 3600,
+          "minimum": 1,
+          "title": "Timeout Seconds",
+          "type": "integer"
+        }
+      },
+      "title": "RuntimeLimits",
+      "type": "object"
+    },
+    "ShortTermMemory": {
+      "additionalProperties": false,
+      "description": "Recent conversation history kept in context.",
+      "properties": {
+        "enabled": {
+          "default": true,
+          "description": "Whether recent messages are kept.",
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "max_messages": {
+          "default": 20,
+          "description": "Maximum recent messages kept (1-1000).",
+          "maximum": 1000,
+          "minimum": 1,
+          "title": "Max Messages",
+          "type": "integer"
+        }
+      },
+      "title": "ShortTermMemory",
+      "type": "object"
+    }
+  },
+  "$id": "urn:agentstudio:schema:agent-package:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Agent Package manifest (authoring form, may reference files).",
+  "properties": {
+    "apiVersion": {
+      "const": "agentstudio/v1",
+      "description": "Schema version of this document.",
+      "title": "Apiversion",
+      "type": "string"
+    },
+    "kind": {
+      "const": "Agent",
+      "description": "Document kind.",
+      "title": "Kind",
+      "type": "string"
+    },
+    "metadata": {
+      "$ref": "#/$defs/Metadata",
+      "description": "Agent metadata."
+    },
+    "spec": {
+      "$ref": "#/$defs/PackageSpec",
+      "description": "Agent specification."
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "title": "Agent Studio Agent Package manifest (agentstudio/v1, authoring form)",
+  "type": "object"
+}

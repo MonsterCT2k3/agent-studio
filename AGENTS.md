@@ -59,8 +59,8 @@ The Product Owner approves the spec and the plan before implementation starts.
   Product documents and conversation with the Product Owner: Vietnamese.
 - Commits: Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `test:`, `refactor:`).
 - Branches: one branch per feature, `NNN-short-name`, merged into `main` via PR.
-- Tooling (introduced by the first feature that needs it): Python via `uv`, JS via `pnpm`.
-  Exact commands live in `docs/development/` once they exist.
+- Tooling: Python via `uv` (workspace at repo root), JS via `pnpm` (from the first frontend
+  feature). Setup and quality-gate commands: `docs/development/getting-started.md`.
 
 ## Distinguish two kinds of "spec"
 

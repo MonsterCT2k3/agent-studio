@@ -1,0 +1,9 @@
+{
+  "issues": [
+    {
+      "code": "file_not_found",
+      "path": "spec.instructions.source",
+      "file": "prompts/missing.md"
+    }
+  ]
+}

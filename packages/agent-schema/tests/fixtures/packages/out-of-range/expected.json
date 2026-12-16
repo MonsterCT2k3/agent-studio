@@ -1,0 +1,11 @@
+{
+  "issues": [
+    {
+      "code": "out_of_range",
+      "path": "spec.model.temperature",
+      "file": "agent.yaml",
+      "line": 10,
+      "column": 5
+    }
+  ]
+}

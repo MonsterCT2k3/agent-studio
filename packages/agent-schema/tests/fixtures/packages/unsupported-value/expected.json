@@ -1,0 +1,10 @@
+{
+  "issues": [
+    {
+      "code": "unsupported_value",
+      "path": "spec.execution_mode",
+      "file": "agent.yaml",
+      "line": 7
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+apiVersion: agentstudio/v1
+kind: Agent
+metadata:
+  slug: minimal
+  name: Minimal Agent
+spec:
+  model:
+    provider: mock
+    name: mock-model
+    temperature: 3.5
+  instructions:
+    source: prompts/system.md

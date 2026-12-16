@@ -1,0 +1,10 @@
+{
+  "issues": [
+    {
+      "code": "duplicate_key",
+      "path": "metadata.slug",
+      "file": "agent.yaml",
+      "line": 6
+    }
+  ]
+}
