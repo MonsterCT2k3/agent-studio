@@ -89,6 +89,9 @@ result as `text`. File content is otherwise kept verbatim.
 
 ## ValidationIssue
 
+Called "Validation Error" in spec.md (Key Entities); same concept.
+
+
 | Field | Type | Notes |
 |---|---|---|
 | `code` | string (enum) | Stable code from `contracts/error-codes.md` |
@@ -117,4 +120,4 @@ locate manifest → read (limits, encoding) → parse (safe, dup keys, no aliase
 ```
 
 Fatal (stop early): package or manifest problems, read/encoding/parse errors, security errors, and
-unsupported `apiVersion`. All other issues are collected and reported together (FR-014).
+unsupported `apiVersion`. `contracts/error-codes.md` (column "Fatal") is the authoritative list. All other issues are collected and reported together (FR-014).
