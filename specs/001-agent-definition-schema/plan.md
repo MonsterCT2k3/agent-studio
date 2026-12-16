@@ -2,7 +2,7 @@
 
 **Branch**: `001-agent-definition-schema` | **Date**: 2026-12-16 | **Spec**: [spec.md](./spec.md)
 
-**Status**: Draft, awaiting Product Owner approval
+**Status**: Approved (2026-12-16, Product Owner)
 
 ## Summary
 
