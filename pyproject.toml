@@ -43,6 +43,11 @@ strict = true
 plugins = ["pydantic.mypy"]
 files = ["packages/agent-schema/src", "packages/agent-schema/tests"]
 
+[[tool.mypy.overrides]]
+# Test-only dependency without bundled type hints.
+module = ["jsonschema", "jsonschema.*"]
+ignore_missing_imports = true
+
 [tool.pydantic-mypy]
 init_typed = true
 init_forbid_extra = true

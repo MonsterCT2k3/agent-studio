@@ -141,13 +141,13 @@ Fixtures that cannot live in git safely or portably (symlinks, oversized files, 
 
 ### Tests for User Story 4 (write first, must fail)
 
-- [ ] T028 [P] [US4] Write `TESTS/contract/test_schema.py`: regenerated schemas equal the committed files byte for byte (drift check); every object property has a non-empty `description`; `jsonschema` (Draft 2020-12) validates the example manifest against the package schema and the golden file against the definition schema; the `unknown-field` fixture is rejected by the schema too
+- [X] T028 [P] [US4] Write `TESTS/contract/test_schema.py`: regenerated schemas equal the committed files byte for byte (drift check); every object property has a non-empty `description`; `jsonschema` (Draft 2020-12) validates the example manifest against the package schema and the golden file against the definition schema; the `unknown-field` fixture is rejected by the schema too
 
 ### Implementation for User Story 4
 
-- [ ] T029 [US4] Implement `SRC/schema_export.py`: generate schemas for the `definition` and `package` forms from the models, add `$schema` (2020-12), `$id` (`urn:agentstudio:schema:agent-definition:v1` / `urn:agentstudio:schema:agent-package:v1`) and a title; serialize canonically (sorted keys, indent 2, trailing newline)
-- [ ] T030 [US4] Add `schema [--form definition|package] [--output FILE]` to `SRC/cli.py` per `contracts/cli.md`
-- [ ] T031 [US4] Generate and commit `PKG/schemas/agent-definition.v1.schema.json` and `PKG/schemas/agent-package.v1.schema.json`
+- [X] T029 [US4] Implement `SRC/schema_export.py`: generate schemas for the `definition` and `package` forms from the models, add `$schema` (2020-12), `$id` (`urn:agentstudio:schema:agent-definition:v1` / `urn:agentstudio:schema:agent-package:v1`) and a title; serialize canonically (sorted keys, indent 2, trailing newline)
+- [X] T030 [US4] Add `schema [--form definition|package] [--output FILE]` to `SRC/cli.py` per `contracts/cli.md`
+- [X] T031 [US4] Generate and commit `PKG/schemas/agent-definition.v1.schema.json` and `PKG/schemas/agent-package.v1.schema.json`
 
 **Checkpoint**: all stories complete. Quickstart scenario 5 passes
 

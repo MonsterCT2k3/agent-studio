@@ -14,6 +14,7 @@ from typing import TextIO
 from agentstudio_schema import __version__
 from agentstudio_schema.issues import ValidationIssue, ValidationResult
 from agentstudio_schema.normalizer import to_canonical_json
+from agentstudio_schema.schema_export import schema_json
 from agentstudio_schema.validator import validate_package
 
 EXIT_OK = 0
@@ -76,6 +77,11 @@ def _cmd_normalize(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _cmd_schema(args: argparse.Namespace) -> int:
+    _write_output(schema_json(args.form), args.output)
+    return EXIT_OK
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="agentstudio", description="Agent Studio Agent Definition tools."
@@ -94,6 +100,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_normalize.add_argument("path", help="Package directory or manifest file.")
     p_normalize.add_argument("--output", help="Write to this file instead of stdout.")
     p_normalize.set_defaults(func=_cmd_normalize)
+
+    p_schema = sub.add_parser("schema", help="Print the JSON Schema of the Agent Definition.")
+    p_schema.add_argument("--form", choices=("definition", "package"), default="definition")
+    p_schema.add_argument("--output", help="Write to this file instead of stdout.")
+    p_schema.set_defaults(func=_cmd_schema)
     return parser
 
 
