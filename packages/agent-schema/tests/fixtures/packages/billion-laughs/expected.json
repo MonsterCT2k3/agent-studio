@@ -1,0 +1,10 @@
+{
+  "issues": [
+    {
+      "code": "yaml_alias_not_allowed",
+      "path": "",
+      "file": "agent.yaml",
+      "line": 1
+    }
+  ]
+}

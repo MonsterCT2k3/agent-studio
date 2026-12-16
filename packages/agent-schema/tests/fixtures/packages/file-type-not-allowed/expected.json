@@ -1,0 +1,9 @@
+{
+  "issues": [
+    {
+      "code": "file_type_not_allowed",
+      "path": "spec.instructions.source",
+      "file": "prompts/system.py"
+    }
+  ]
+}

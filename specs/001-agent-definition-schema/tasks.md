@@ -93,12 +93,12 @@ Fixtures that cannot live in git safely or portably (symlinks, oversized files, 
 
 ### Tests for User Story 2 (write first, must fail)
 
-- [ ] T019 [P] [US2] Create static hostile fixtures in `FIX/`, each with `expected.json`: `path-traversal` (`source: ../secret.md`), `absolute-path` (`source: /etc/hostname`), `file-type-not-allowed` (`source: prompts/system.py`), `yaml-alias` (anchor and alias), `yaml-python-tag` (`!!python/object/apply:os.system` writing a marker file), `billion-laughs` (nested aliases)
-- [ ] T020 [P] [US2] Write `TESTS/security/test_package_safety.py`: all T019 fixtures, plus generated cases in `tmp_path`: symlink inside the package pointing outside (`unsafe_path`); symlinked manifest pointing outside; `file_too_large` (instructions file of 1 MiB + 1 byte); `package_too_large` and `too_many_files` (default limits are unreachable in v1, so pass a lowered `Limits`). For every case assert: the expected code, the sentinel string absent from the result and from CLI stdout/stderr, and the marker file absent
+- [X] T019 [P] [US2] Create static hostile fixtures in `FIX/`, each with `expected.json`: `path-traversal` (`source: ../secret.md`), `absolute-path` (`source: /etc/hostname`), `file-type-not-allowed` (`source: prompts/system.py`), `yaml-alias` (anchor and alias), `yaml-python-tag` (`!!python/object/apply:os.system` writing a marker file), `billion-laughs` (nested aliases)
+- [X] T020 [P] [US2] Write `TESTS/security/test_package_safety.py`: all T019 fixtures, plus generated cases in `tmp_path`: symlink inside the package pointing outside (`unsafe_path`); symlinked manifest pointing outside; `file_too_large` (instructions file of 1 MiB + 1 byte); `package_too_large` and `too_many_files` (default limits are unreachable in v1, so pass a lowered `Limits`). For every case assert: the expected code, the sentinel string absent from the result and from CLI stdout/stderr, and the marker file absent
 
 ### Implementation for User Story 2
 
-- [ ] T021 [US2] Harden reference resolution in `SRC/loader.py` per research R9:
+- [X] T021 [US2] Harden reference resolution in `SRC/loader.py` per research R9:
   - reject absolute and `..` paths lexically before any filesystem access;
   - resolve real paths with `strict=True` and require `is_relative_to(root)`;
   - require a regular file;
@@ -106,7 +106,7 @@ Fixtures that cannot live in git safely or portably (symlinks, oversized files, 
   - track cumulative bytes and file count against `Limits`.
 
   Also ensure the manifest itself obeys the size limit and is not a symlink escaping the package root
-- [ ] T022 [US2] Ensure the security codes in `SRC/validator.py` are fatal where `contracts/error-codes.md` says so, and that issue messages never echo file contents (only paths relative to the package root)
+- [X] T022 [US2] Ensure the security codes in `SRC/validator.py` are fatal where `contracts/error-codes.md` says so, and that issue messages never echo file contents (only paths relative to the package root)
 
 **Checkpoint**: US1 + US2 complete. Quickstart scenario 3 passes
 
