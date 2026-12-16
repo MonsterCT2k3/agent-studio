@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Agent Studio Agent Definition schema, safe package loader, validator and CLI"
 readme = "README.md"
 requires-python = ">=3.13"
+license = "Apache-2.0"
 dependencies = [
     "pydantic>=2.14,<3",
     "pyyaml>=6.0.5,<7",

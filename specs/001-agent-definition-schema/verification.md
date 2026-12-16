@@ -67,7 +67,7 @@ S4 byte-identical, no paths · S5 package schema printed · S6 `unsupported_sect
    (test-only, untyped) uses a scoped mypy `ignore_missing_imports` override instead of another
    dependency.
 2. **Ruff excludes `.specify/` and `.claude/`**: Spec Kit-managed tooling, which we do not edit.
-3. **No `license` in package metadata**: the license is still an open question (PRD OQ-7).
+3. **License**: Apache-2.0, decided by the PO on 2026-12-16 (PRD OQ-7 closed). Set in package metadata together with the repository `LICENSE` file.
 4. **TDD order for US2**: the hardening (T021) was written together with the loader in US1, so the
    US2 security tests passed on first run instead of failing first. The tests were reviewed to
    confirm they exercise the hostile behavior (sentinel and marker assertions).
