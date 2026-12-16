@@ -160,7 +160,7 @@ Fixtures that cannot live in git safely or portably (symlinks, oversized files, 
 - [X] T034 [P] Write `docs/development/getting-started.md`: prerequisites (uv), `uv sync --locked`, quality gate commands, where the specs live; link it from `AGENTS.md` ("Conventions" section)
 - [X] T035 Run every scenario in `specs/001-agent-definition-schema/quickstart.md` manually and record the results; measure `validate` wall time on the example 5 times (SC-001: < 2 s); verify SC-006 by authoring a second, different minimal agent in a temp directory using only `PKG/README.md` and the package schema, then validating it
 - [X] T036 Run all quality gates (`ruff check`, `ruff format --check`, `mypy`, `pytest`) and require them all green; confirm no `eval`/`exec`/`importlib`/`__import__` usage in `SRC/` (grep); add `TESTS/contract/test_dependencies.py` asserting every module in `SRC/` imports only the standard library, `pydantic`, `yaml` or `agentstudio_schema` (Constitution VIII), parsed with `ast`
-- [ ] T037 Run `/speckit-converge`, then write `specs/001-agent-definition-schema/verification.md` mapping every FR-001…FR-023 and SC-001…SC-007 to evidence (test names or quickstart results), plus deviations from the plan, limitations and technical debt; update F001 status in `docs/product/roadmap.md`
+- [X] T037 Run `/speckit-converge`, then write `specs/001-agent-definition-schema/verification.md` mapping every FR-001…FR-023 and SC-001…SC-007 to evidence (test names or quickstart results), plus deviations from the plan, limitations and technical debt; update F001 status in `docs/product/roadmap.md`
 
 ---
 
@@ -196,3 +196,9 @@ Setup → Foundational → US1 ─┬─> US2 ─> US3 ─┐
 5. **Polish and Verify**, then open a PR into `main`.
 
 Commit at each checkpoint with Conventional Commit messages; never mark a task `[x]` without having run its tests.
+
+---
+
+## Phase 8: Convergence
+
+- [X] T038 Expose `load_package(path, limits) -> AgentDefinition` and `normalize(path, limits) -> str` in `SRC/__init__.py` (raising a typed error that carries the `ValidationResult` when invalid), with unit tests in `TESTS/unit/test_public_api.py`, per T017/T025 (partial)
