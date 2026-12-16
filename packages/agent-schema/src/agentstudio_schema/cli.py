@@ -13,6 +13,7 @@ from typing import TextIO
 
 from agentstudio_schema import __version__
 from agentstudio_schema.issues import ValidationIssue, ValidationResult
+from agentstudio_schema.normalizer import to_canonical_json
 from agentstudio_schema.validator import validate_package
 
 EXIT_OK = 0
@@ -58,6 +59,23 @@ def _cmd_validate(args: argparse.Namespace) -> int:
     return EXIT_OK if result.valid else EXIT_INVALID
 
 
+def _write_output(text: str, output: str | None) -> None:
+    if output is None:
+        sys.stdout.write(text)
+    else:
+        with open(output, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text)
+
+
+def _cmd_normalize(args: argparse.Namespace) -> int:
+    result = validate_package(args.path)
+    if not result.valid or result.definition is None:
+        _render_text(args.path, result, sys.stderr)
+        return EXIT_INVALID
+    _write_output(to_canonical_json(result.definition), args.output)
+    return EXIT_OK
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="agentstudio", description="Agent Studio Agent Definition tools."
@@ -69,6 +87,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_validate.add_argument("path", help="Package directory or manifest file.")
     p_validate.add_argument("--format", choices=("text", "json"), default="text")
     p_validate.set_defaults(func=_cmd_validate)
+
+    p_normalize = sub.add_parser(
+        "normalize", help="Normalize a package into a canonical Agent Definition (JSON)."
+    )
+    p_normalize.add_argument("path", help="Package directory or manifest file.")
+    p_normalize.add_argument("--output", help="Write to this file instead of stdout.")
+    p_normalize.set_defaults(func=_cmd_normalize)
     return parser
 
 

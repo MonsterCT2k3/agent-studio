@@ -120,14 +120,14 @@ Fixtures that cannot live in git safely or portably (symlinks, oversized files, 
 
 ### Tests for User Story 3 (write first, must fail)
 
-- [ ] T023 [P] [US3] Write `TESTS/unit/test_normalizer.py`: instructions inlined and no `source` or file path anywhere in the output; defaults materialized (data-model.md defaults); BOM stripped and CRLF→LF in inlined text; 10 runs produce identical bytes; normalizing the normalized output yields identical bytes; invalid package → no definition; output equals `TESTS/golden/customer-support.definition.json`
-- [ ] T024 [P] [US3] Write `TESTS/contract/test_cli_normalize.py`: valid → canonical JSON on stdout or `--output`, exit 0; invalid → nothing on stdout, no output file created, issues on stderr, exit 1
+- [X] T023 [P] [US3] Write `TESTS/unit/test_normalizer.py`: instructions inlined and no `source` or file path anywhere in the output; defaults materialized (data-model.md defaults); BOM stripped and CRLF→LF in inlined text; 10 runs produce identical bytes; normalizing the normalized output yields identical bytes; invalid package → no definition; output equals `TESTS/golden/customer-support.definition.json`
+- [X] T024 [P] [US3] Write `TESTS/contract/test_cli_normalize.py`: valid → canonical JSON on stdout or `--output`, exit 0; invalid → nothing on stdout, no output file created, issues on stderr, exit 1
 
 ### Implementation for User Story 3
 
-- [ ] T025 [US3] Implement `SRC/normalizer.py`: convert a validated package model and resolved instructions text into an `AgentDefinition` (definition form), then serialize canonically per research R11 (sorted keys, indent 2, `ensure_ascii=False`, `\n`, trailing newline, all fields including nulls); expose `normalize()` in `SRC/__init__.py`
-- [ ] T026 [US3] Add the `normalize <path> [--output FILE]` command to `SRC/cli.py` per `contracts/cli.md`; write the output file only after successful validation
-- [ ] T027 [US3] Generate `TESTS/golden/customer-support.definition.json` from the example, **review it manually** for correctness (no paths, expected defaults), then commit it
+- [X] T025 [US3] Implement `SRC/normalizer.py`: convert a validated package model and resolved instructions text into an `AgentDefinition` (definition form), then serialize canonically per research R11 (sorted keys, indent 2, `ensure_ascii=False`, `\n`, trailing newline, all fields including nulls); expose `normalize()` in `SRC/__init__.py`
+- [X] T026 [US3] Add the `normalize <path> [--output FILE]` command to `SRC/cli.py` per `contracts/cli.md`; write the output file only after successful validation
+- [X] T027 [US3] Generate `TESTS/golden/customer-support.definition.json` from the example, **review it manually** for correctness (no paths, expected defaults), then commit it
 
 **Checkpoint**: US1–US3 complete. Quickstart scenario 4 passes
 
