@@ -1,0 +1,10 @@
+{
+  "issues": [
+    {
+      "code": "unsupported_section",
+      "path": "spec.memory.long_term",
+      "file": "agent.yaml",
+      "line": 13
+    }
+  ]
+}

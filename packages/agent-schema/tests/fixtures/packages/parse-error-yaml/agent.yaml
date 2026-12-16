@@ -1,0 +1,7 @@
+apiVersion: agentstudio/v1
+kind: Agent
+metadata:
+  slug: minimal
+  name: Minimal Agent
+spec:
+  model: [unclosed

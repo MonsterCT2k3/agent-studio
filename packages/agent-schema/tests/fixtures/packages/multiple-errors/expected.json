@@ -1,0 +1,33 @@
+{
+  "issues": [
+    {
+      "code": "invalid_format",
+      "path": "metadata.slug",
+      "file": "agent.yaml",
+      "line": 4
+    },
+    {
+      "code": "out_of_range",
+      "path": "spec.model.temperature",
+      "file": "agent.yaml",
+      "line": 10
+    },
+    {
+      "code": "unknown_field",
+      "path": "spec.persona.colour",
+      "file": "agent.yaml",
+      "line": 12
+    },
+    {
+      "code": "file_not_found",
+      "path": "spec.instructions.source",
+      "file": "prompts/missing.md"
+    },
+    {
+      "code": "invalid_type",
+      "path": "spec.runtime.max_iterations",
+      "file": "agent.yaml",
+      "line": 16
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "issues": [
+    {
+      "code": "missing_field",
+      "path": "spec.model",
+      "file": "agent.yaml"
+    }
+  ]
+}

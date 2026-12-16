@@ -1,0 +1,10 @@
+{
+  "issues": [
+    {
+      "code": "invalid_type",
+      "path": "spec.runtime.max_iterations",
+      "file": "agent.yaml",
+      "line": 13
+    }
+  ]
+}

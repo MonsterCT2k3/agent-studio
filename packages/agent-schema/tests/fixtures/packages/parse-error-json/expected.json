@@ -1,0 +1,10 @@
+{
+  "issues": [
+    {
+      "code": "parse_error",
+      "path": "",
+      "file": "agent.json",
+      "line": 3
+    }
+  ]
+}

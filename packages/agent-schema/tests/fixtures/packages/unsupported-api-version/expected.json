@@ -1,0 +1,10 @@
+{
+  "issues": [
+    {
+      "code": "unsupported_api_version",
+      "path": "apiVersion",
+      "file": "agent.yaml",
+      "line": 1
+    }
+  ]
+}

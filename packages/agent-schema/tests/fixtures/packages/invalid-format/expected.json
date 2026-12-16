@@ -1,0 +1,10 @@
+{
+  "issues": [
+    {
+      "code": "invalid_format",
+      "path": "metadata.slug",
+      "file": "agent.yaml",
+      "line": 4
+    }
+  ]
+}

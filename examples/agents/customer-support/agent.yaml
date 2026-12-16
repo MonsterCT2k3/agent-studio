@@ -1,0 +1,46 @@
+# Customer Support Agent — reference example for agentstudio/v1 (F001 subset).
+# Sections such as tools, knowledge and workflow are added by later features.
+apiVersion: agentstudio/v1
+kind: Agent
+
+metadata:
+  slug: customer-support
+  name: Customer Support Agent
+  description: Trợ lý chăm sóc khách hàng cho cửa hàng trực tuyến.
+  labels:
+    domain: ecommerce
+    stage: example
+  version: "0.1.0" # informational only; the platform assigns version numbers on publish
+
+spec:
+  execution_mode: autonomous
+
+  model:
+    provider: openai
+    name: gpt-4.1-mini
+    temperature: 0.2
+    max_output_tokens: 2048
+
+  persona:
+    role: Customer Support Specialist
+    tone: friendly
+    language: vi
+    communication_style: Ngắn gọn, lịch sự, luôn xác nhận lại thông tin quan trọng.
+    domain_expertise:
+      - đơn hàng và vận chuyển
+      - chính sách đổi trả
+    boundaries:
+      - Không hứa hẹn hoàn tiền khi chưa kiểm tra điều kiện.
+      - Không yêu cầu mật khẩu hoặc thông tin thẻ thanh toán.
+
+  instructions:
+    source: prompts/system.md
+
+  memory:
+    short_term:
+      enabled: true
+      max_messages: 20
+
+  runtime:
+    max_iterations: 10
+    timeout_seconds: 60

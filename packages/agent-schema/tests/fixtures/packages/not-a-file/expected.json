@@ -1,0 +1,9 @@
+{
+  "issues": [
+    {
+      "code": "not_a_file",
+      "path": "spec.instructions.source",
+      "file": "prompts"
+    }
+  ]
+}

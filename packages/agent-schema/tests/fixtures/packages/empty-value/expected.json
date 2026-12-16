@@ -1,0 +1,9 @@
+{
+  "issues": [
+    {
+      "code": "empty_value",
+      "path": "spec.instructions.source",
+      "file": "prompts/system.md"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+apiVersion: agentstudio/v1
+kind: Agent
+metadata:
+  slug: minimal
+  name: Minimal Agent
+spec:
+  model:
+    provider: mock
+    name: mock-model
+  instructions:
+    source: prompts/system.md
+  memory:
+    long_term:
+      enabled: true
