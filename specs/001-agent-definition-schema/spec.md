@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-16
 
-**Status**: Draft
+**Status**: Approved (2026-12-16, Product Owner — assumptions accepted, clarify skipped)
 
 **Input**: User description: "F001 — Agent Definition Schema & Validation: define the central `agentstudio/v1` contract and a safe path from an Agent Package (authoring files) to a canonical, self-contained Agent Definition, with clear validation errors, a machine-readable schema, and a command-line tool to validate, normalize, and export the schema." (see `docs/product/roadmap.md` F001, ADR-0004)
 

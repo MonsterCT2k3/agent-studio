@@ -21,7 +21,7 @@
 
 | ID | Feature | Milestone | Phụ thuộc | Trạng thái |
 |---|---|---|---|---|
-| F001 | Agent Definition Schema & Validation | M1 | — | planned |
+| F001 | Agent Definition Schema & Validation | M1 | — | planning |
 | F002 | Runtime Core + Mock Provider | M1 | F001 | planned |
 | F003 | Behavioral Scenario Harness | M1 | F002 | planned |
 | F004 | Real LLM Provider | M1 | F002 | planned |
