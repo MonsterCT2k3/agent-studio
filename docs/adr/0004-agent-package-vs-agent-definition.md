@@ -1,6 +1,6 @@
 # ADR-0004: Agent Package vs Agent Definition, and schema versioning
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-16
 - Deciders: Product Owner
 

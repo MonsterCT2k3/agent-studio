@@ -107,10 +107,10 @@ feature needs it (e.g. ingestion).
 | ADR | Topic | Status |
 |---|---|---|
 | 0001 | Record architecture decisions | Accepted |
-| 0002 | Modular monolith in a monorepo (uv + pnpm workspaces) | Proposed |
-| 0003 | Backend baseline: Python 3.13, Pydantic v2, FastAPI, SQLAlchemy 2, Alembic | Proposed |
-| 0004 | Agent Package vs Agent Definition, schema versioning | Proposed |
-| 0005 | PostgreSQL as source of truth, import/export semantics, version identity | Proposed |
+| 0002 | Modular monolith in a monorepo (uv + pnpm workspaces) | Accepted |
+| 0003 | Backend baseline: Python 3.13, Pydantic v2, FastAPI, SQLAlchemy 2, Alembic | Accepted |
+| 0004 | Agent Package vs Agent Definition, schema versioning | Accepted |
+| 0005 | PostgreSQL as source of truth, import/export semantics, version identity | Accepted |
 
 Planned ADRs, each written when its feature is planned: LLM gateway approach (F004), run execution model
 and SSE (F009), event schema and trace storage (F002/F009), tenancy isolation (F007), auth (F007),

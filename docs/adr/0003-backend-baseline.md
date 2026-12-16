@@ -1,6 +1,6 @@
 # ADR-0003: Backend baseline stack
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-16
 - Deciders: Product Owner
 

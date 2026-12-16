@@ -1,6 +1,6 @@
 # ADR-0005: PostgreSQL as source of truth; import/export and version semantics
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-16
 - Deciders: Product Owner
 

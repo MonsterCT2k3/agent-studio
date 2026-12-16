@@ -1,6 +1,6 @@
 # ADR-0002: Modular monolith in a monorepo
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-16
 - Deciders: Product Owner
 
