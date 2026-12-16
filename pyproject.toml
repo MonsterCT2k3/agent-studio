@@ -31,6 +31,9 @@ extend-exclude = [".specify", ".claude"]
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
 
+[tool.ruff.lint.isort]
+known-first-party = ["agentstudio_schema"]
+
 [tool.ruff.lint.per-file-ignores]
 "packages/*/tests/**" = ["S101", "S603", "S607"]
 
